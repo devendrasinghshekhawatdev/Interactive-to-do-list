@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task List – Add, complete and clear your tasks</title>
+  <meta name="description" content="A simple to-do list that runs in your browser. Add tasks, mark them complete, filter by status and keep them saved between visits.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Cpath d='M9 16.5l5 5 9-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="app">
+      <header class="app-header">
+        <h1 class="app-title">Task list</h1>
+        <p class="app-intro">Add a task, tick it off when it’s done. Your list is saved in this browser.</p>
+      </header>
+
+      <p id="storage-notice" class="notice" role="alert" hidden>
+        Your changes couldn’t be saved. Browser storage may be full or turned off, so tasks will be lost when you close this page.
+      </p>
+
+      <section class="app-section" aria-label="Add a task">
+        <form id="task-form" class="task-form" novalidate>
+          <label class="field-label" for="task-input">New task</label>
+          <div class="field-row">
+            <input
+              id="task-input"
+              class="text-input"
+              type="text"
+              name="task"
+              maxlength="200"
+              autocomplete="off"
+              placeholder="For example: Book dentist appointment"
+              aria-describedby="task-error"
+            >
+            <button class="button button-primary" type="submit">Add task</button>
+          </div>
+          <p id="task-error" class="field-error" hidden></p>
+        </form>
+      </section>
+
+      <section class="app-section app-section-flush" aria-label="Task summary">
+        <dl class="stats">
+          <div class="stat">
+            <dt class="stat-label">Total</dt>
+            <dd id="count-total" class="stat-value">0</dd>
+          </div>
+          <div class="stat">
+            <dt class="stat-label">Active</dt>
+            <dd id="count-active" class="stat-value">0</dd>
+          </div>
+          <div class="stat">
+            <dt class="stat-label">Completed</dt>
+            <dd id="count-completed" class="stat-value">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="app-section" aria-label="Filter tasks">
+        <div class="filters" role="group" aria-label="Show tasks">
+          <button class="button button-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="button button-filter" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="button button-filter" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+      </section>
+
+      <section class="task-area" aria-label="Tasks">
+        <ul id="task-list" class="task-list"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <h2 id="empty-title" class="empty-title"></h2>
+          <p id="empty-message" class="empty-message"></p>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <button id="clear-completed" class="button button-secondary" type="button" disabled>Clear completed</button>
+      </footer>
+    </div>
+
+    <p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
